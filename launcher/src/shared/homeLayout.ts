@@ -20,7 +20,7 @@ const homeLayouts = {
     belowFold: [],
     dockInputsWhenSpaceAllows: true,
     labelKey: "appearance.standardLayout",
-    main: ["apps", "continueWatching", "inputs"],
+    main: ["apps", "inputs"],
     scroll: "offset",
   },
   cinema: {

@@ -22,7 +22,11 @@ const systemPattern = (read: () => unknown) => {
   return "";
 };
 
-export const createClockPlatform = (host: ClockHost, numerals: () => SettingsValues["numerals"]): ClockPlatform => ({
+export const createClockPlatform = (
+  host: ClockHost,
+  numerals: () => SettingsValues["numerals"],
+  timezone: () => string | undefined,
+): ClockPlatform => ({
   getDatePattern: () => systemPattern(() => host.tizen?.time?.getDateFormat?.(true)),
   getTimePattern: () => systemPattern(() => host.tizen?.time?.getTimeFormat?.()),
   getLocales() {
@@ -35,5 +39,8 @@ export const createClockPlatform = (host: ClockHost, numerals: () => SettingsVal
     }
     return [/^ar\b/.test(chosen) ? chosen + "-u-nu-" + numerals() : chosen, ...system];
   },
-  dateTimeFormat: (locales, options) => new host.Intl.DateTimeFormat(locales.length ? locales : undefined, options),
+  dateTimeFormat: (locales, options) => {
+    const tz = timezone();
+    return new host.Intl.DateTimeFormat(locales.length ? locales : undefined, tz ? { ...options, timeZone: tz } : options);
+  },
 });

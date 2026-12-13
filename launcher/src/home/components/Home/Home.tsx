@@ -1,7 +1,7 @@
 import { ArrowUp } from "lucide-preact";
 import { useLayoutEffect } from "preact/hooks";
 
-import { getHomeLayout, usesHomeAppRail } from "../../../shared/homeLayout";
+import { getHomeLayout } from "../../../shared/homeLayout";
 import { useStore, useStoreSelector } from "../../../shared/hooks/useStore";
 import { useTranslation } from "../../../shared/i18n/useTranslation";
 import { Icon } from "../../../shared/icons/Icon/Icon";
@@ -44,8 +44,7 @@ export const Home = ({ env, onBackdropVisibilityChange }: Props) => {
     definition.dockInputsWhenSpaceAllows &&
     inputs.length > 0 &&
     !showContinueWatching &&
-    visibleHome.length > 0 &&
-    (usesHomeAppRail(settings) || visibleHome.length <= settings.homeCardColumns);
+    visibleHome.length > 0;
   const atAppsEnd = page === "apps" && scroll === appsEndOffset;
   useLayoutEffect(() => {
     const viewport = env.viewport.current;
