@@ -102,7 +102,7 @@ nativeNavigation.start();
 const clock =
   hotData?.clock ||
   createClockService({
-    platform: createClockPlatform(window, () => runtime.settings?.getSnapshot().numerals ?? "latn", () => "America/Vancouver"),
+    platform: createClockPlatform(window, () => runtime.settings?.getSnapshot().numerals ?? "latn", () => "America/Dawson_Creek"),
     now: () => Date.now(),
     timers: window,
   });
